@@ -1,0 +1,25 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=America/Los_Angeles 0 6,9,12,15,18 * * *",
+    "--reuse-conversation",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Operate inside workspace <WORKSPACE_PATH> following GEMINI.md: run sync_sources.ps1 and get_unscored_jobs.ps1 -JsonOnly, notify on any non-corporate aggregator links, score unscored corporate jobs with job-description-analyzer, and save Fit Score % to Column O via save_fit_score.ps1."
+  ],
+  "restart_policy": "always",
+  "display_name": "New Job Fit Analyzer & Scorer",
+  "description": "Every 3 hours from 6:00 AM to 6:00 PM America/Los_Angeles daily (6am, 9am, 12pm, 3pm, 6pm), checks and scores newly sourced jobs in the Job Fit Dashboard.",
+  "agent_permissions": {
+    "workspace_uris": [
+      "file:///<WORKSPACE_PATH>"
+    ],
+    "access_grants": [
+      "command(powershell -ExecutionPolicy Bypass)",
+      "command(gdocs readonly)",
+      "command(gsheets readonly)",
+      "command(gsheets mutate)"
+    ]
+  }
+}

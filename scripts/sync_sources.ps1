@@ -1,8 +1,9 @@
 param(
-    [string]$WorkspaceRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
+    [string]$WorkspaceRoot = "",
     [switch]$RefreshDocs
 )
 $ErrorActionPreference = "Stop"
+if ([string]::IsNullOrWhiteSpace($WorkspaceRoot)) { $WorkspaceRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
 
 $mem = Get-Content -Raw -Path "$WorkspaceRoot\state\candidate_memory.json" -Encoding UTF8 | ConvertFrom-Json
 $sheetId = $mem.resources.job_fit_dashboard_sheet_id

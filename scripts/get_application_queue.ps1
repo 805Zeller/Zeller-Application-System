@@ -1,9 +1,10 @@
 param(
-    [string]$WorkspaceRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path,
+    [string]$WorkspaceRoot = "",
     [switch]$IgnoreWindow,
     [switch]$JsonOnly
 )
 $ErrorActionPreference = "Stop"
+if ([string]::IsNullOrWhiteSpace($WorkspaceRoot)) { $WorkspaceRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path }
 
 $logPath = "$WorkspaceRoot\state\application_log.json"
 $rawPath = "$WorkspaceRoot\data\dashboard_raw.json"
@@ -95,8 +96,11 @@ for ($i = 1; $i -lt $rows.Count; $i++) {
 
     $rowKey = "row_$sheetRow"
     $fitScore = $null
+    $colOScore = if ($r.Count -gt 14) { "$($r[14])".Trim() } else { "" }
     if ($appLog.fit_scores -and ($appLog.fit_scores.PSObject.Properties.Name -contains $rowKey)) {
         $fitScore = [int]$appLog.fit_scores.$rowKey
+    } elseif ($colOScore -match '^(\d+)%?$') {
+        $fitScore = [int]$Matches[1]
     }
 
     $fitRank = switch ($fit) {
