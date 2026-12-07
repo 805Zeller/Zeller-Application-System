@@ -1,0 +1,44 @@
+{
+  "candidate": {
+    "full_name": "Your Full Name",
+    "first_name": "First",
+    "middle_initial": "M",
+    "last_name": "Last",
+    "email": "you@example.com",
+    "phone": "555-010-0000",
+    "linkedin_url": "https://www.linkedin.com/in/your-profile/",
+    "city": "Your City",
+    "state": "CA",
+    "country": "United States"
+  },
+  "demographics_eeo": {
+    "ethnicity_race": "",
+    "hispanic_or_latino": false,
+    "gender": "",
+    "veteran_status": "",
+    "disabled_veteran": false,
+    "disability_status": ""
+  },
+  "application_defaults": {
+    "earliest_start_date": "Two weeks from an offer being given",
+    "notice_period": "2 weeks from offer"
+  },
+  "education": [
+    {
+      "degree": "Bachelor's Degree",
+      "field_of_study": "Business Administration",
+      "school": "University Name",
+      "location": "City, State",
+      "graduation_year": 2010
+    }
+  ],
+  "learned_qa": {},
+  "resources": {
+    "job_fit_dashboard_sheet_id": "<GOOGLE_SHEET_ID>",
+    "job_fit_dashboard_tab": "All Jobs",
+    "base_resume_doc_id": "<BASE_RESUME_GOOGLE_DOC_ID>",
+    "accomplishments_doc_id": "<ACCOMPLISHMENTS_GOOGLE_DOC_ID>",
+    "google_drive_account": "you@example.com",
+    "google_drive_folder_id": "<GOOGLE_DRIVE_FOLDER_ID>"
+  }
+}

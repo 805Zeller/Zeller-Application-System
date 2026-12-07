@@ -1,0 +1,27 @@
+{
+  "builtin": "schedule",
+  "args": [
+    "CRON_TZ=America/Los_Angeles 0 6-16 * * *",
+    "--reuse-conversation",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "Operate inside workspace <WORKSPACE_PATH> following GEMINI.md: sync sources, check 6am-5pm operating window and 50/day quota, flag non-corporate links, score fit % with job-description-analyzer, tailor ATS resumes and cover letters, submit corporate applications at >=5-minute intervals, upload artifacts to Google Drive, and update Columns L, M, and N in the Job Fit Dashboard."
+  ],
+  "restart_policy": "always",
+  "display_name": "Daily Resume Tailor & Auto-Applicant",
+  "description": "Runs hourly from 6:00 AM to 5:00 PM America/Los_Angeles time (up to 50 applications/day, max 1 every 5 minutes).",
+  "agent_permissions": {
+    "workspace_uris": [
+      "file:///<WORKSPACE_PATH>"
+    ],
+    "access_grants": [
+      "command(powershell -ExecutionPolicy Bypass)",
+      "command(gdocs readonly)",
+      "command(gsheets readonly)",
+      "command(gsheets mutate)",
+      "command(gdrive readonly)",
+      "command(gdrive mutate)"
+    ]
+  }
+}

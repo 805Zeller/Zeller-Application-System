@@ -1,0 +1,14 @@
+{
+  "daily_quota": 50,
+  "min_interval_seconds": 300,
+  "operating_hours": {
+    "timezone": "America/Los_Angeles",
+    "start_hour": 6,
+    "end_hour": 17
+  },
+  "manual_override_date": null,
+  "manual_override_extra_quota": 0,
+  "last_submitted_at": null,
+  "submissions": [],
+  "fit_scores": {}
+}

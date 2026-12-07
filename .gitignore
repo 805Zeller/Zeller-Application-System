@@ -1,0 +1,14 @@
+# Local candidate PII, live credentials, and runtime state
+state/candidate_memory.json
+state/application_log.json
+state/pending_questions.json
+
+# Synced personal documents and generated resumes/cover letters
+data/
+output/
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
