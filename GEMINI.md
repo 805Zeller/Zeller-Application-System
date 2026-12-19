@@ -4,6 +4,10 @@
 
 These rules are **always active** for every interactive session and scheduled automation run in this workspace.
 
+## Cost Optimization (DeepSeek)
+- Always load and follow `.agents/skills/deepseek-cost-optimizer/SKILL.md` for all scoring, tailoring, and browser-apply sessions.
+- Keep static context (`GEMINI.md`, Base Resume, Accomplishment File, `state/candidate_memory.json`) at the top of context and append variable job descriptions at the end to preserve DeepSeek prefix caching.
+
 ## 1. Candidate Profile & Persistent Memory
 
 All candidate contact information, EEO/demographic defaults, availability defaults, learned application Q&A, and Google Workspace resource IDs are stored locally in `state/candidate_memory.json` (gitignored to protect personal data; see `state/candidate_memory.example.json` for schema).
