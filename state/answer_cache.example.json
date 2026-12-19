@@ -1,0 +1,18 @@
+[
+  {
+    "topic": "why_looking",
+    "sample_questions": [
+      "Why are you looking for a new role?",
+      "Why are you leaving your current position?"
+    ],
+    "approved_answer": "I'm looking for a role where I can apply my operational and problem-solving background to larger, higher-impact projects with a team that values efficiency and continuous improvement."
+  },
+  {
+    "topic": "work_style",
+    "sample_questions": [
+      "How do you handle tight deadlines or competing priorities?",
+      "Describe your work style."
+    ],
+    "approved_answer": "I focus on clear prioritization and breaking complex work into repeatable systems. When deadlines tighten, I communicate early, eliminate bottlenecks, and focus on the highest-impact deliverables first."
+  }
+]

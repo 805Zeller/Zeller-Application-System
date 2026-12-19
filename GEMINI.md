@@ -1,6 +1,6 @@
 # Zeller Application System — Agent Rules (`GEMINI.md`)
 
-**Version:** `1.0.0`
+**Version:** `1.5.0`
 
 These rules are **always active** for every interactive session and scheduled automation run in this workspace.
 
@@ -25,7 +25,7 @@ Read resource IDs from `state/candidate_memory.json` (`resources`):
   - Column N: `Cover letter` -> If a cover letter is generated, set to `=HYPERLINK("<drive_url>", "<cover_letter_filename>")`
 - **Base Resume (Google Doc)**: `resources.base_resume_doc_id` (cached locally at `data/base_resume.md`)
 - **Accomplishment Bullet Bank (Google Doc / DOCX)**: `resources.accomplishments_doc_id` (cached locally at `data/accomplishments.md`)
-- **Google Drive Upload Folder**: `resources.google_drive_folder_id` under `resources.google_drive_account`
+
 
 ## 3. Mandatory Guardrails & Operating Rules
 
@@ -36,9 +36,9 @@ Read resource IDs from `state/candidate_memory.json` (`resources`):
    - Only apply on the employer's corporate website or official corporate ATS (`greenhouse.io`, `lever.co`, `ashbyhq.com`, `myworkdayjobs.com` / `myworkdaysite.com`, `smartrecruiters.com`, `bamboohr.com`, `eightfold.ai`, `polymer.co`, `oraclecloud.com`, `icims.com`, `workforcenow.adp.com`, etc.).
    - **NEVER** apply via `linkedin.com`, `monster.com`, `careerbuilder.com`, `indeed.com`, `builtin.com`/`builtinla.com`/`builtinsf.com`, `theladders.com`, `remotive.com`, `startup.jobs`, `wellfound.com`, `weworkremotely.com`, `simplify.jobs`, `jobicy.com`, `stillopen.work`, or any other aggregator. Notify the user whenever a row has a non-corporate link.
 5. **Priority Order**:
-   - **Priority 1 (Top)**: `Fit == "Excellent"` AND `job-description-analyzer` Fit Score **>= 90%**.
-   - **Priority 2**: `Fit == "Excellent"` AND `job-description-analyzer` Fit Score **80% – 89%**.
-   - **Priority 3** (after `Excellent` roles are complete): `Fit == "Good"` scoring **>= 90%**, then **80% – 89%**.
+   - **Priority 1 (Top)**: Priority 1 (Score): Use gemini-2.5-flash-lite to score jobs from get_unscored_jobs.ps1. Output JSON only (score, matching_skills, missing_skills).
+   - **Priority 2**: Only if a job scores 80% or higher, load your base resume and accomplishment file, tailor the resume using gemini-2.5-flash, and save the .pdf and .docx locally to C:\Users\Chris\Zeller-Application-System\output\
+   - **Priority 3** Do not upload files to Google Drive. Do not update Google Sheets. Do not launch the browser agent to auto-apply unless manually requested for a specific job.
 
 ## 4. End-to-End Per-Job Execution Pipeline
 
@@ -51,4 +51,4 @@ For each eligible corporate job in priority order:
    - Invoke `browser` subagent (using `.agents/skills/application-form-filler/SKILL.md` principles and `state/candidate_memory.json` facts) to complete and submit the corporate application.
    - Respect login gates and CAPTCHAs/anti-bot gates: if one appears, pause cleanly and notify the user.
 5. **Upload to Google Drive & Update Sheet**:
-   - Run `scripts/record_submission.ps1` to upload the resume (and cover letter if created) to Google Drive, mark Column L `Applied`, and write the Drive hyperlinks into Column M (and Column N for cover letters).
+   - Do not upload files to Google Drive. Do not update Google Sheets. Do not launch the browser agent to auto-apply unless manually requested for a specific job.

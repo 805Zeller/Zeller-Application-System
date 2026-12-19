@@ -2,10 +2,15 @@
 state/candidate_memory.json
 state/application_log.json
 state/pending_questions.json
+state/base_resume.txt
+state/answer_cache.json
 
 # Synced personal documents and generated resumes/cover letters
 data/
 output/
+
+# Local scratch / deprecated backups
+GEMdeprecated for token saving.md
 
 # OS / editor artifacts
 .DS_Store
